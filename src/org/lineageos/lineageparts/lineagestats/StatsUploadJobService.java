@@ -155,7 +155,11 @@ public class StatsUploadJobService extends JobService {
     }
 
     private boolean uploadToLineage(JSONObject json) throws IOException {
-        final Uri uri = Uri.parse(getString(R.string.stats_lineage_url));
+        String endpoint = getString(R.string.stats_lineage_url);
+        if (endpoint.isEmpty()) {
+            return true;
+        }
+        final Uri uri = Uri.parse(endpoint);
         URL url = new URL(uri.toString());
         HttpURLConnection urlConnection = (HttpURLConnection) url.openConnection();
         try {
